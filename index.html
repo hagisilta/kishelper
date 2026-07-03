@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang='ko'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>한국투자증권 상담 준비 도우미</title>
+<style>
+body{margin:0;font-family:'Malgun Gothic',Arial;background:linear-gradient(#eaf3ff,#f7f9fc)}
+header{background:#004ea2;color:#fff;padding:24px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+header h1{margin:0} header p{opacity:.95;max-width:820px;margin:10px auto 0;line-height:1.5}
+.card{max-width:920px;margin:24px auto;background:#fff;border-radius:14px;padding:24px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+label{font-weight:700;display:block;margin-top:12px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+input[type=text],select{width:100%;padding:10px;border:1px solid #ccd;border-radius:8px}
+.opt label{font-weight:400}.section{background:#f7fbff;padding:12px;border-radius:10px;margin-top:10px}
+button{background:#005bbb;color:#fff;border:none;padding:11px 18px;border-radius:8px;margin:12px 6px 0 0;font-weight:700}
+button:hover{background:#00428b}.result{background:#f3f7fc;border-left:5px solid #005bbb;padding:14px;border-radius:8px;white-space:pre-wrap;margin-top:16px}
+progress{width:100%;height:22px}
+.badge{display:inline-block;background:#dbeafe;color:#004ea2;padding:4px 10px;border-radius:20px;font-size:12px}
+</style></head><body>
+<header><h1>한국투자증권 상담 준비 도우미</h1><div class='badge' id='date'></div><p>고객 상담 전에 반드시 확인해야 하는 핵심 정보를 한 번에 점검하고 상담 준비 내용을 자동으로 요약하는 업무 지원 도구입니다. 신입 PB 및 영업직 직원의 상담 준비 누락을 줄이고 업무 효율을 높이는 것을 목표로 제작했습니다.</p></header>
+<div class='card'>
+<label>고객명</label><input id='name'>
+<label>고객구분</label><div><input type=radio name=t value='개인' checked>개인 <input type=radio name=t value='법인'>법인</div>
+<label>상담목적</label><div class='section grid opt' id='p'></div>
+<label>투자성향</label><select id='risk'><option>안정형</option><option>안정추구형</option><option>위험중립형</option><option>적극투자형</option><option>공격투자형</option></select>
+<label>필수 확인사항</label><div class='section grid opt' id='c'></div>
+<label>준비도</label><progress id='pg' max=100 value=0></progress><div id='pct'>0%</div>
+<button onclick='make()'>상담 준비 완료</button><button onclick='copyRes()'>결과 복사</button><button onclick='location.reload()'>초기화</button>
+<div id='r' class='result'></div></div>
+<script>
+date.textContent='오늘 '+new Date().toLocaleDateString('ko-KR');
+['신규계좌','ISA','연금','해외주식','ETF','채권','펀드','RP/MMF'].forEach(v=>p.innerHTML+=`<label><input class=x data=g=purpose type=checkbox value="${v}"> ${v}</label>`);
+['신분증 확인','투자성향 적합성','개인정보 최신화','보유상품 확인','만기상품 확인','녹취 필요'].forEach(v=>c.innerHTML+=`<label><input class=x data=g=check type=checkbox value="${v}"> ${v}</label>`);
+document.addEventListener('change',()=>{let a=document.querySelectorAll('.x').length,b=document.querySelectorAll('.x:checked').length;pg.value=Math.round(b/a*100);pct.textContent=pg.value+'% 완료';});
+function make(){let ps=[...document.querySelectorAll('#p input:checked')].map(e=>'• '+e.value).join('\n')||'없음';let cs=[...document.querySelectorAll('#c input:checked')].map(e=>'✓ '+e.value).join('\n')||'없음';r.textContent=`[상담 준비 요약]\n\n고객명 : ${name.value||'(미입력)'}\n고객구분 : ${document.querySelector('input[name=t]:checked').value}\n투자성향 : ${risk.value}\n\n상담목적\n${ps}\n\n확인사항\n${cs}\n\n준비도 : ${pg.value}%`;}
+function copyRes(){navigator.clipboard.writeText(r.textContent);alert('복사되었습니다.');}
+</script></body></html>
